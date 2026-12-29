@@ -73,7 +73,7 @@ pub fn query_syntax_message(error: &anyhow::Error) -> Option<&str> {
 fn execution_error(error: rusqlite::Error) -> anyhow::Error {
     match error {
         rusqlite::Error::SqliteFailure(code, Some(message))
-            if code.extended_code == rusqlite::ffi::SQLITE_ERROR =>
+            if code.extended_code.get() == rusqlite::ffi::SQLITE_ERROR =>
         {
             anyhow::Error::new(QuerySyntaxError {
                 message: collapse_whitespace(&message),

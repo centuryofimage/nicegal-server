@@ -7,7 +7,7 @@
 
 use anyhow::{Context, Result, bail};
 use camino::{Utf8Path as Path, Utf8PathBuf as PathBuf};
-use rusqlite::types::{FromSql, FromSqlError, FromSqlResult, ToSql, ToSqlOutput, ValueRef};
+use rusqlite::types::{Assign, FromSql, FromSqlError, FromSqlResult, ToSql, ValueRef};
 use rusqlite::{OptionalExtension, Transaction, TransactionBehavior};
 
 use crate::assets::AssetCatalog;
@@ -117,8 +117,8 @@ impl ScanOutcome {
 }
 
 impl ToSql for ScanOutcome {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        Ok(self.as_str().into())
+    fn to_sql(&self, target: Assign<'_>) -> rusqlite::Result<()> {
+        self.as_str().to_sql(target)
     }
 }
 

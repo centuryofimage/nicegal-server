@@ -163,7 +163,7 @@ fn copy_crt(profile_dir: &Path) -> io::Result<()> {
             let installation = String::from_utf8_lossy(&output.stdout).trim().to_owned();
             if !output.status.success() || installation.is_empty() {
                 return Err(io::Error::other(
-                    "cannot locate Visual Studio CRT; set NICEGAL_CRT_LIB_PATH to its target-architecture Microsoft.VC145.CRT directory",
+                    "cannot locate Visual Studio CRT; set NICEGAL_CRT_LIB_PATH to its target-architecture Microsoft.VC*.CRT directory",
                 ));
             }
             let vc = PathBuf::from(installation).join("VC");
@@ -172,7 +172,24 @@ fn copy_crt(profile_dir: &Path) -> io::Result<()> {
             )?;
             vc.join("Redist/MSVC").join(version.trim())
         };
-        redist.join(platform).join("Microsoft.VC145.CRT")
+        // The folder is named after the toolset, such as Microsoft.VC143.CRT.
+        let platform_dir = redist.join(platform);
+        fs::read_dir(&platform_dir)?
+            .filter_map(|entry| Some(entry.ok()?.path()))
+            .find(|path| {
+                path.file_name()
+                    .and_then(|name| name.to_str())
+                    .is_some_and(|name| name.starts_with("Microsoft.VC") && name.ends_with(".CRT"))
+            })
+            .ok_or_else(|| {
+                io::Error::new(
+                    io::ErrorKind::NotFound,
+                    format!(
+                        "no Microsoft.VC*.CRT directory in {}",
+                        platform_dir.display()
+                    ),
+                )
+            })?
     };
     for required in [
         "vcruntime140.dll",

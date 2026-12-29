@@ -40,7 +40,8 @@ image = { version = "0.25.10", default-features = false, features = ["bmp"] }
 image-webp = "0.2.4"
 libc = "0.2"
 memmap2 = "0.9.11"
-turbojpeg = { git = "https://github.com/centuryofimage/rust-turbojpeg.git", rev = "74ca9a0760bceb26c5d1f950b021094b828340ed", version = "1.5.1", default-features = false, features = ["cmake", "require-simd"] }
+# From git because turbojpeg-sys 1.2.0 on crates.io predates the MSVC C run-time fix (upstream #43).
+turbojpeg = { git = "https://github.com/honzasp/rust-turbojpeg.git", rev = "248697eeaf0b6aff7fa3a082c5968798e915bd46", version = "1.6.0", default-features = false, features = ["cmake", "require-simd"] }
 ndarray = { version = "0.17.2", default-features = false }
 nom-exif = "3.7.0"
 nvtx = { version = "2.0.0", default-features = false, features = ["tracing"], optional = true }
@@ -50,7 +51,7 @@ png = "0.18.1"
 rayon = "1.12.0"
 regex = { version = "1.13.1", optional = true }
 safetensors = "0.8.0"
-rusqlite = { version = "0.43.0", features = ["bundled", "hooks", "functions"] }
+rusqlite = { version = "0.44.0", features = ["bundled", "hooks", "functions"] }
 sqlite-vec = "0.1.9"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"

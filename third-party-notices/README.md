@@ -15,7 +15,7 @@ packages on September 13, 2026, matching the pinned requirements:
   the Linux plugin wheel's `.dist-info/licenses` directory (copied October 26, 2026).
 - `libjpeg-turbo-3.1.0`: `LICENSE.md` and `README.ijg` from the libjpeg-turbo 3.1.0 source
   that `turbojpeg-sys` builds on every platform (`turbojpeg-sys/libjpeg-turbo` in the
-  `centuryofimage/rust-turbojpeg` fork that `Cargo.toml` pins by commit).
+  `honzasp/rust-turbojpeg` repository that `Cargo.toml` pins by commit).
 
 The collector reads these snapshots so building the notices document does not need
 runtime installations. On runtime upgrades, copy the corresponding upstream text

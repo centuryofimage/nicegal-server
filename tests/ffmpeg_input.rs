@@ -5,6 +5,8 @@ use std::sync::Arc;
 
 use anyhow::Result;
 use ffmpeg_the_third::{self as ffmpeg, format};
+// Links the system libraries that build.rs lists for the static FFmpeg build.
+use nicegal_core as _;
 
 fn fixture() -> std::path::PathBuf {
     std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/video/keyframes.mp4")
